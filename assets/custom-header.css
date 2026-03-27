@@ -1,32 +1,37 @@
 /* =============================================================================
    Custom Header Overrides
    Matches Figma navigation design: dark nav bar, green promo bar,
-   custom typography, mega menu with product tiles.
+   custom typography, mega menu with product tiles, mobile drawer.
    ============================================================================= */
 
-/* Announcement bar
+/* Announcement / Promo bar
    ========================================================================== */
 
 .header-announcements {
   --announcement-bar-padding-block: 8px;
   --announcement-bar-font-size: 12px;
+  --announcement-bar-line-height: 16px;
 
   @media screen and (min-width: 750px) {
     --announcement-bar-font-size: 14px;
+    --announcement-bar-line-height: 20px;
   }
 }
 
 .header-announcements .announcement-bar-component {
   padding-block: var(--announcement-bar-padding-block);
+  font-family: var(--font-heading--family), sans-serif;
   font-size: var(--announcement-bar-font-size);
   font-weight: 500;
-  line-height: 1.33;
+  line-height: var(--announcement-bar-line-height);
   text-align: center;
 }
 
 .header-announcements .announcement-bar-component .announcement-bar__text {
+  font-family: var(--font-heading--family), sans-serif;
   font-size: var(--announcement-bar-font-size);
   font-weight: 500;
+  line-height: var(--announcement-bar-line-height);
 }
 
 /* Header nav bar
@@ -50,6 +55,25 @@
   }
 }
 
+/* Full-width page-width override */
+.header-section .header__row--top .page-width {
+  @media screen and (min-width: 750px) {
+    max-width: 100%;
+    padding-inline: 0;
+  }
+}
+
+/* Logo sizing
+   ========================================================================== */
+
+.header-section .header-logo__image {
+  max-height: 28px;
+
+  @media screen and (min-width: 750px) {
+    max-height: 32px;
+  }
+}
+
 /* Desktop nav links — Plus Jakarta Sans
    ========================================================================== */
 
@@ -59,8 +83,20 @@
   }
 }
 
-.header-section .header-menu__primary-link,
-.header-section .header-menu__link {
+.header-section overflow-list {
+  @media screen and (min-width: 750px) {
+    gap: 44px;
+  }
+}
+
+.header-section .overflow-menu::part(list) {
+  @media screen and (min-width: 750px) {
+    gap: 44px;
+  }
+}
+
+.header-section .menu-list__link,
+.header-section .menu-list__link-title {
   font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
   font-size: 1rem;
   font-weight: 400;
@@ -69,22 +105,40 @@
   letter-spacing: 0;
 }
 
-.header-section overflow-list {
-  @media screen and (min-width: 750px) {
-    gap: 44px;
-  }
+/* Chevron/caret icons in nav links */
+.header-section .menu-list__link .svg-wrapper {
+  width: 20px;
+  height: 20px;
+}
+
+.header-section .menu-list__link .svg-wrapper svg {
+  width: 20px;
+  height: 20px;
 }
 
 /* Right-side utility area
    ========================================================================== */
 
 .header-section .header-actions {
+  gap: 16px;
+
   @media screen and (min-width: 750px) {
     gap: 32px;
   }
 }
 
-.header-section .header-actions .svg-wrapper svg {
+/* Right-side nav links (Science, FAQs) next to icons */
+.header-section .header__column--right .menu-list__link,
+.header-section .header__column--right .menu-list__link-title {
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.header-section .header-actions__action:not(.account-button) svg {
   width: 24px;
   height: 24px;
 
@@ -94,51 +148,71 @@
   }
 }
 
-/* Chevron icons in nav links */
+.header-section .header-actions__action:not(.account-button) .svg-wrapper {
+  width: 24px;
+  height: 24px;
 
-.header-section .header-menu__chevron svg,
-.header-section .header-menu__primary-link .svg-wrapper svg {
-  width: 20px;
-  height: 20px;
+  @media screen and (min-width: 750px) {
+    width: 32px;
+    height: 32px;
+  }
 }
 
 /* Mega menu dropdown
    ========================================================================== */
 
-.header-section .header-menu__dropdown,
-.header-section .header-menu__mega-menu {
+.header-section .menu-list__submenu {
   background-color: #ffffff;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header-section .menu-list__submenu-inner {
+  background-color: #ffffff;
   color: #141414;
 }
 
-.header-section .header-menu__mega-menu-inner {
+/* Mega menu grid — the main layout container */
+.header-section .mega-menu {
   @media screen and (min-width: 750px) {
     padding: 48px 164px;
+  }
+}
+
+.header-section .mega-menu__grid {
+  @media screen and (min-width: 750px) {
     gap: 112px;
   }
 }
 
-/* Mega menu left links column */
-
-.header-section .header-menu__mega-menu-links {
+/* Mega menu left links column — category navigation links */
+.header-section .mega-menu__list {
   @media screen and (min-width: 750px) {
     gap: 24px;
   }
 }
 
-.header-section .header-menu__mega-menu-link {
+.header-section .mega-menu__link--parent {
   font-family: var(--font-heading--family), sans-serif;
   font-weight: 300;
   font-size: 32px;
   line-height: 40px;
   color: #141414;
   text-transform: none;
+  letter-spacing: 0;
 }
 
-/* Mega menu product tiles grid */
+.header-section .mega-menu__link {
+  color: #141414;
+}
 
-.header-section .header-menu__mega-menu-products {
+/* Mega menu featured products content area */
+.header-section .mega-menu__content {
+  @media screen and (min-width: 750px) {
+    --menu-content-columns-desktop: 4;
+  }
+}
+
+.header-section .mega-menu__content-list--products {
   @media screen and (min-width: 750px) {
     display: grid;
     grid-template-columns: repeat(4, 200px);
@@ -146,20 +220,26 @@
   }
 }
 
-.header-section .header-menu__mega-menu-product-tile {
+.header-section .mega-menu__content-list-item {
   @media screen and (min-width: 750px) {
     width: 200px;
   }
 }
 
-.header-section .header-menu__mega-menu-product-tile img,
-.header-section .header-menu__mega-menu-product-image {
+/* Product card images in mega menu — 1:1 square ratio */
+.header-section .mega-menu__content .resource-card__media {
+  --resource-card-aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+
+.header-section .mega-menu__content .resource-card__media img {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 0;
 }
 
-.header-section .header-menu__mega-menu-product-title {
+/* Product card titles in mega menu */
+.header-section .mega-menu__content .resource-card__title {
   font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
   font-size: 1rem;
   font-weight: 400;
@@ -169,44 +249,19 @@
   margin-block-start: 8px;
 }
 
-/* Mega menu "SHOP [CATEGORY]" label */
-
-.header-section .header-menu__mega-menu-heading {
-  font-family: var(--font-heading--family), sans-serif;
-  font-weight: 300;
-  font-size: 14px;
-  line-height: 20px;
-  text-transform: uppercase;
-  color: #141414;
-  margin-block-end: 12px;
-}
-
 /* Mobile drawer
    ========================================================================== */
 
-.header-section .header-drawer {
+.header-section .menu-drawer {
   background-color: #ffffff;
 }
 
-.header-section .header-drawer__content {
+.header-section .menu-drawer__navigation {
   padding: 24px 16px;
 }
 
-/* Mobile drawer section headers (SHOP, LEARN) */
-
-.header-section .header-drawer__section-title {
-  font-family: var(--font-heading--family), sans-serif;
-  font-weight: 300;
-  font-size: 14px;
-  line-height: 20px;
-  text-transform: uppercase;
-  color: #141414;
-}
-
-/* Mobile drawer category links */
-
-.header-section .header-drawer__link,
-.header-section .header-drawer__menu-link {
+/* Mobile drawer — top-level menu item links */
+.header-section .menu-drawer__menu-item--mainlist {
   font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
   font-size: 18px;
   font-weight: 400;
@@ -215,22 +270,12 @@
   text-transform: none;
 }
 
-/* Mobile drawer chevron-right for submenu items */
-
-.header-section .header-drawer__chevron svg {
-  width: 24px;
-  height: 24px;
+/* Mobile drawer — submenu back button and title */
+.header-section .menu-drawer__back-button {
+  color: #141414;
 }
 
-/* Mobile drawer tertiary links section */
-
-.header-section .header-drawer__tertiary-links {
-  border-block-start: 1px solid #D0D0BC;
-  padding-block-start: 16px;
-  margin-block-start: 16px;
-}
-
-.header-section .header-drawer__tertiary-link {
+.header-section .menu-drawer__back-button .menu-drawer__menu-item-text {
   font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
   font-size: 1rem;
   font-weight: 400;
@@ -238,12 +283,18 @@
   color: #141414;
 }
 
-/* Mobile drawer level 2
-   ========================================================================== */
+.header-section .menu-drawer__nav-buttons {
+  padding-block-end: 24px;
+}
 
-/* Level 2 sub-navigation links */
+/* Mobile drawer chevron icons */
+.header-section .menu-drawer__menu-item .icon-caret svg {
+  width: 24px;
+  height: 24px;
+}
 
-.header-section .header-drawer__sub-link {
+/* Mobile drawer level 2 — category sub-links */
+.header-section .menu-drawer__menu-item--parent {
   font-family: var(--font-heading--family), sans-serif;
   font-weight: 300;
   font-size: 24px;
@@ -252,28 +303,41 @@
   text-transform: none;
 }
 
-/* Level 2 product tiles — 2-column grid */
+/* Mobile drawer level 2 — child links */
+.header-section .menu-drawer__menu-item--child {
+  font-family: var(--font-heading--family), sans-serif;
+  font-weight: 300;
+  font-size: 24px;
+  line-height: 32px;
+  color: #141414;
+  text-transform: none;
+}
 
-.header-section .header-drawer__product-grid {
+/* Mobile drawer featured content — product tiles grid */
+.header-section .menu-drawer__featured-content {
+  padding-block-start: 16px;
+}
+
+.header-section .menu-drawer__featured-content-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
 
-.header-section .header-drawer__product-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.header-section .header-drawer__product-tile img {
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  width: 100%;
+/* Featured product card images in mobile drawer — 1:1 square */
+.header-section .menu-drawer__featured-content .resource-card__media {
+  --resource-card-aspect-ratio: 1 / 1;
   border-radius: 0;
 }
 
-.header-section .header-drawer__product-tile-label {
+.header-section .menu-drawer__featured-content .resource-card__media img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Featured product card titles in mobile drawer */
+.header-section .menu-drawer__featured-content .resource-card__title {
   font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -282,30 +346,18 @@
   text-align: start;
 }
 
-/* Level 2 "SHOP [CATEGORY]" heading */
-
-.header-section .header-drawer__shop-heading {
-  font-family: var(--font-heading--family), sans-serif;
-  font-weight: 300;
-  font-size: 14px;
-  line-height: 20px;
-  text-transform: uppercase;
+/* Mobile drawer close button styling */
+.header-section .menu-drawer__close-button {
   color: #141414;
 }
 
-/* Full-width section overrides
-   ========================================================================== */
-
-.header-section .header__row--top .page-width {
-  @media screen and (min-width: 750px) {
-    max-width: 100%;
-    padding-inline: 0;
-  }
+.header-section .menu-drawer__close-button .svg-wrapper svg {
+  width: 24px;
+  height: 24px;
 }
 
 /* Featured products menu style overrides for mega menu */
-
-.header-section .header-menu[data-menu-style="featured_products"] .header-menu__dropdown-content {
+.header-section .header-menu[data-menu-style="featured_products"] .menu-list__submenu-inner {
   @media screen and (min-width: 750px) {
     padding: 48px 164px;
   }
