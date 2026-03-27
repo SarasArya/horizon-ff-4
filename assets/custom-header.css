@@ -1,0 +1,312 @@
+/* =============================================================================
+   Custom Header Overrides
+   Matches Figma navigation design: dark nav bar, green promo bar,
+   custom typography, mega menu with product tiles.
+   ============================================================================= */
+
+/* Announcement bar
+   ========================================================================== */
+
+.header-announcements {
+  --announcement-bar-padding-block: 8px;
+  --announcement-bar-font-size: 12px;
+
+  @media screen and (min-width: 750px) {
+    --announcement-bar-font-size: 14px;
+  }
+}
+
+.header-announcements .announcement-bar-component {
+  padding-block: var(--announcement-bar-padding-block);
+  font-size: var(--announcement-bar-font-size);
+  font-weight: 500;
+  line-height: 1.33;
+  text-align: center;
+}
+
+.header-announcements .announcement-bar-component .announcement-bar__text {
+  font-size: var(--announcement-bar-font-size);
+  font-weight: 500;
+}
+
+/* Header nav bar
+   ========================================================================== */
+
+.header-section header-component {
+  --header-nav-height: 60px;
+
+  @media screen and (min-width: 750px) {
+    --header-nav-height: 64px;
+  }
+}
+
+.header-section .header__row--top {
+  min-height: var(--header-nav-height, 60px);
+  padding-block: 16px;
+  padding-inline: 16px;
+
+  @media screen and (min-width: 750px) {
+    padding-inline: 64px;
+  }
+}
+
+/* Desktop nav links — Plus Jakarta Sans
+   ========================================================================== */
+
+.header-section .header__column--center {
+  @media screen and (min-width: 750px) {
+    gap: 44px;
+  }
+}
+
+.header-section .header-menu__primary-link,
+.header-section .header-menu__link {
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.header-section overflow-list {
+  @media screen and (min-width: 750px) {
+    gap: 44px;
+  }
+}
+
+/* Right-side utility area
+   ========================================================================== */
+
+.header-section .header-actions {
+  @media screen and (min-width: 750px) {
+    gap: 32px;
+  }
+}
+
+.header-section .header-actions .svg-wrapper svg {
+  width: 24px;
+  height: 24px;
+
+  @media screen and (min-width: 750px) {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Chevron icons in nav links */
+
+.header-section .header-menu__chevron svg,
+.header-section .header-menu__primary-link .svg-wrapper svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mega menu dropdown
+   ========================================================================== */
+
+.header-section .header-menu__dropdown,
+.header-section .header-menu__mega-menu {
+  background-color: #ffffff;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  color: #141414;
+}
+
+.header-section .header-menu__mega-menu-inner {
+  @media screen and (min-width: 750px) {
+    padding: 48px 164px;
+    gap: 112px;
+  }
+}
+
+/* Mega menu left links column */
+
+.header-section .header-menu__mega-menu-links {
+  @media screen and (min-width: 750px) {
+    gap: 24px;
+  }
+}
+
+.header-section .header-menu__mega-menu-link {
+  font-family: var(--font-heading--family), sans-serif;
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 40px;
+  color: #141414;
+  text-transform: none;
+}
+
+/* Mega menu product tiles grid */
+
+.header-section .header-menu__mega-menu-products {
+  @media screen and (min-width: 750px) {
+    display: grid;
+    grid-template-columns: repeat(4, 200px);
+    gap: 32px;
+  }
+}
+
+.header-section .header-menu__mega-menu-product-tile {
+  @media screen and (min-width: 750px) {
+    width: 200px;
+  }
+}
+
+.header-section .header-menu__mega-menu-product-tile img,
+.header-section .header-menu__mega-menu-product-image {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.header-section .header-menu__mega-menu-product-title {
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #141414;
+  text-align: start;
+  margin-block-start: 8px;
+}
+
+/* Mega menu "SHOP [CATEGORY]" label */
+
+.header-section .header-menu__mega-menu-heading {
+  font-family: var(--font-heading--family), sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: #141414;
+  margin-block-end: 12px;
+}
+
+/* Mobile drawer
+   ========================================================================== */
+
+.header-section .header-drawer {
+  background-color: #ffffff;
+}
+
+.header-section .header-drawer__content {
+  padding: 24px 16px;
+}
+
+/* Mobile drawer section headers (SHOP, LEARN) */
+
+.header-section .header-drawer__section-title {
+  font-family: var(--font-heading--family), sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: #141414;
+}
+
+/* Mobile drawer category links */
+
+.header-section .header-drawer__link,
+.header-section .header-drawer__menu-link {
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  color: #141414;
+  text-transform: none;
+}
+
+/* Mobile drawer chevron-right for submenu items */
+
+.header-section .header-drawer__chevron svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Mobile drawer tertiary links section */
+
+.header-section .header-drawer__tertiary-links {
+  border-block-start: 1px solid #D0D0BC;
+  padding-block-start: 16px;
+  margin-block-start: 16px;
+}
+
+.header-section .header-drawer__tertiary-link {
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #141414;
+}
+
+/* Mobile drawer level 2
+   ========================================================================== */
+
+/* Level 2 sub-navigation links */
+
+.header-section .header-drawer__sub-link {
+  font-family: var(--font-heading--family), sans-serif;
+  font-weight: 300;
+  font-size: 24px;
+  line-height: 32px;
+  color: #141414;
+  text-transform: none;
+}
+
+/* Level 2 product tiles — 2-column grid */
+
+.header-section .header-drawer__product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.header-section .header-drawer__product-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.header-section .header-drawer__product-tile img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  width: 100%;
+  border-radius: 0;
+}
+
+.header-section .header-drawer__product-tile-label {
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #141414;
+  text-align: start;
+}
+
+/* Level 2 "SHOP [CATEGORY]" heading */
+
+.header-section .header-drawer__shop-heading {
+  font-family: var(--font-heading--family), sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: #141414;
+}
+
+/* Full-width section overrides
+   ========================================================================== */
+
+.header-section .header__row--top .page-width {
+  @media screen and (min-width: 750px) {
+    max-width: 100%;
+    padding-inline: 0;
+  }
+}
+
+/* Featured products menu style overrides for mega menu */
+
+.header-section .header-menu[data-menu-style="featured_products"] .header-menu__dropdown-content {
+  @media screen and (min-width: 750px) {
+    padding: 48px 164px;
+  }
+}
